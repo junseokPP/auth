@@ -1,5 +1,6 @@
 package com.rest1.global.initData;
 
+import com.rest1.domain.member.member.service.MemberService;
 import com.rest1.domain.post.post.entity.Post;
 import com.rest1.domain.post.post.service.PostService;
 import lombok.RequiredArgsConstructor;
@@ -18,12 +19,14 @@ public class BaseInitData {
     @Lazy
     private BaseInitData self;
     private final PostService postService;
+    private final MemberService memberService;
 
     @Bean
     ApplicationRunner initDataRunner() {
         return args -> {
 
             self.work1();
+            self.work2();
 
         };
 
@@ -31,6 +34,15 @@ public class BaseInitData {
 
     @Transactional
     public void work1() {
+        if(memberService.count()>0){
+            return;
+        }
+
+        memberService.join("","","");
+    }
+
+    @Transactional
+    public void work2() {
         if(postService.count() > 0) {
             return;
         }
